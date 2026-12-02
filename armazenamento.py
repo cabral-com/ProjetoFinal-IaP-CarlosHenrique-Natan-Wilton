@@ -1,1 +1,1 @@
-# Salvar e carregar dados
+# Salvar e carregar dados -> Histórico aqui com uso das instruções "with open(...) as arq:"
