@@ -1,4 +1,4 @@
-# Módulo da equipe -> Os blocos necessitam ser efeitos em ordem cronológica!
+# Módulo da equipe -> Os blocos necessitam ser feitos em ordem cronológica!
 
 # Bloco 1 (Carlos Henrique, escolheu o bloco) - 3 funções de interação via terminal: recepção, aviso com opções (fazer uma matriz de opções 2x2 e imprimir usando laços) e mensagem resposta.
 
