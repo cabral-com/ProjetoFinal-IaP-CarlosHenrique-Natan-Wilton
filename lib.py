@@ -58,4 +58,30 @@ def criar_matriz():
 
 # Bloco 2 (Natan, bloco 2 restou e foi designado para o componente)- 3 funções de comparação: direcionar serviços de temporização, verificar erros de digitação em entradas (input) e acionar interação com histórico.
 
+
+
+def direcionar_temporizador(servico):
+    print("\nIniciando serviço de temporização...")
+    servico()
+
+
+def verificar_entrada(mensagem):
+    while True:
+        try:
+            valor = int(input(mensagem))
+
+            if valor < 0:
+                print("Digite um número positivo!")
+            else:
+                return valor
+
+        except ValueError:
+            print("Entrada inválida! Digite apenas números.")
+
+
+def acionar_historico(consulta):
+    print("\nAcessando o histórico...")
+    consulta()
+
+
 # Bloco 3 (Wilton C. , escolheu e irá fazer com ajuda da monitoria)- 4 funções de modelagem CRUD do histórico: incluir uso em arquivo via instrução open, chamar arquivo para consulta de usos, [ALTERAR E EXCLUIR AINDA PESQUISAR]
