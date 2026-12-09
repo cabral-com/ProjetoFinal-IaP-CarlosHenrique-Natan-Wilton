@@ -67,10 +67,10 @@ def criar_matriz(): # verificar necessidade da função
 
 def direcionar_temporizador(servico):
     print("\n Iniciando serviço de temporização...")
-    servico()
+    #Verificar como chamar mudar de arquivo entre pastas
 
 
-def verificar_entrada(mensagem): # Verificar outra forma de fazer a função
+def verificar_entrada(mensagem): # Mensagem é a opção, se for letra ela é acionada
     while True:
         try:
             valor = int(input(mensagem))
@@ -90,3 +90,8 @@ def acionar_historico(consulta):
 
 
 # Bloco 3 - (Wilton Cabral) 3 funções CRUD de inclusão, alteração e exclusão de dados: salvar, carregar e apagar histórico de uso do temporizador.
+
+def modificar_historico():
+    escolha = input("TICTAC... Static Temporizador na área! No histórico, você deseja: VISUALIZAR / ALTERAR / EXCLUIR? ")
+
+# Indicar fundamento de inclusão no main
