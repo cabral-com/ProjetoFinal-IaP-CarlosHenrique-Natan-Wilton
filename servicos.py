@@ -27,4 +27,3 @@ def registros_intervalo (inicio_intervalo, fim_intervalo): # Pega o tempo de com
 
 # Tentar converter para pt-BR!
 
-print(registros_data()) #Teste

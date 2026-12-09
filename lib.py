@@ -1,39 +1,44 @@
+import servicos
 # Módulo da equipe -> Os blocos necessitam ser feitos em ordem cronológica!
 
 # Bloco 1 (Carlos Henrique, escolheu o bloco) - 3 funções de interação via terminal: recepção, aviso com opções (fazer uma matriz de opções 2x2 e imprimir usando laços) e mensagem resposta.
 
 def receber_dados():
-    print("=== SISTEMA DE INTERVALOS ===")
+    print("=== SISTEMA DE INTERVALOS DO STATIC TEMPORIZADOR ===")
 
-    nome = input("Digite seu nome: ")
-    tempo = int(input("Digite o tempo do intervalo: "))
+    nome = input("Olá! Eu sou o Static Temporizador. Qual seu nome? ")
+    servico_temporizador = input(f"Prazer em te conhecer, {nome}! Qual serviço de temporização você deseja utilizar? (Ex: Contagem de horas, Contagem de minutos ou Contagem de segundos) ")
+    tempo = int(input("Entendido! agora digite o tempo do intervalo: "))
 
     print("\nDados recebidos!")
     print("Nome:", nome)
+    print("Serviço de temporização:", servico_temporizador)
     print("Tempo:", tempo, "segundos")
 
-    return nome, tempo
+    return nome, servico_temporizador, tempo
 
 
 def mostrar_opcoes():
-    print("\n=== MENU ===")
-    print("1 - Iniciar intervalo")
-    print("2 - Consultar informações")
-    print("3 - Sair")
+    print("\n=== MENU DO STATIC TEMPORIZADOR ===")
+    print("1 - Consultar informações")
+    print("2 - Sair")
+    print("3 - Estatisticas de uso")
 
     opcao = input("Escolha uma opção: ")
 
     if opcao == "1":
-        print("Intervalo selecionado!")
+        print("Acessando seu histórico de uso...")
     elif opcao == "2":
-        print("Consulta selecionada!")
-    elif opcao == "3":
         print("Saindo do sistema...")
+    elif opcao == "3":
+        print("Acessando estatísticas de uso...")
+        print("Seu contador continua funcionando, volte para a cronometragem e não perca o ritmo!")
     else:
         print("Opção inválida!")
+    return opcao
 
 
-def criar_matriz():
+def criar_matriz(): # verificar necessidade da função
     matriz = []
 
     print("\nDigite os valores da matriz 2x2:")
@@ -65,7 +70,7 @@ def direcionar_temporizador(servico):
     servico()
 
 
-def verificar_entrada(mensagem):
+def verificar_entrada(mensagem): # Verificar outra forma de fazer a função
     while True:
         try:
             valor = int(input(mensagem))
@@ -84,4 +89,4 @@ def acionar_historico(consulta):
     consulta()
 
 
-# Bloco 3 (Wilton C. , escolheu e irá fazer com ajuda da monitoria)- 4 funções de modelagem CRUD do histórico: incluir uso em arquivo via instrução open, chamar arquivo para consulta de usos, [ALTERAR E EXCLUIR AINDA PESQUISAR]
+# Bloco 3 - (Wilton Cabral) 3 funções CRUD de inclusão, alteração e exclusão de dados: salvar, carregar e apagar histórico de uso do temporizador.
