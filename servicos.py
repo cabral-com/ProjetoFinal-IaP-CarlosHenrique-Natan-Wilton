@@ -1,11 +1,15 @@
 import time 
 # 4 Funções de suporte ao temporizador
 
-# 1. Intervalo com exibição na tela (time.sleep) - CARLOS HENRIQUE; 2. Registrar em string o intervalo e detalhes da data (time.strftime) - WILTON CABRAL; 3. Alterar o intervalo pela escolha do usuário (time.sleep com um input) - PENDENTE!; 4. Pausa e retomada (time.perf_counter com operações de diferença e depois retoma) - PENDENTE!
+# 1. Intervalo com exibição na tela (time.sleep) - CARLOS HENRIQUE; 2. Registrar em string o intervalo e detalhes da data (time.strftime) - WILTON CABRAL
 
 
-def intervalo():
+def intervalo(servico_temporizador, tempo):
     segundos = int(input("Digite o tempo em segundos: "))
+
+    minutos = int(input("Digite o tempo em minutos: "))
+
+    horas = int(input("Digite o tempo em horas: "))
 
     print("Iniciando temporizador...")
 
@@ -13,6 +17,7 @@ def intervalo():
         print(f"Tempo restante: {i}")
         time.sleep(1)
 
+    # Fazer contagens para minutos e horas
     print("Tempo encerrado!")
 
 

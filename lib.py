@@ -24,13 +24,13 @@ def mostrar_opcoes():
     print("2 - Sair")
     print("3 - Estatisticas de uso")
 
-    opcao = input("Escolha uma opção: ")
+    opcao = int(input("Escolha uma opção: "))
 
-    if opcao == "1":
+    if opcao == 1:
         print("Acessando seu histórico de uso...")
-    elif opcao == "2":
+    elif opcao == 2:
         print("Saindo do sistema...")
-    elif opcao == "3":
+    elif opcao == 3:
         print("Acessando estatísticas de uso...")
         print("Seu contador continua funcionando, volte para a cronometragem e não perca o ritmo!")
     else:
@@ -66,7 +66,7 @@ def criar_matriz(): # verificar necessidade da função
 
 
 def direcionar_temporizador(servico):
-    print("\nIniciando serviço de temporização...")
+    print("\n Iniciando serviço de temporização...")
     servico()
 
 
