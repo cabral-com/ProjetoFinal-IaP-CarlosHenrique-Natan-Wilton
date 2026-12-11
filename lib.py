@@ -27,13 +27,13 @@ def receber_dados():
     return nome, servico_temporizador, tempo
 
 
-def mostrar_opcoes():
+def mostrar_opcoes(duracao):
     print("\n=== MENU DO STATIC TEMPORIZADOR ===")
     print("1 - Consultar informações")
     print("2 - Sair")
     print("3 - Mostrar duração do último intervalo")
 
-    opcao = int(input("Escolha uma opção: 1/2/3"))
+    opcao = int(input("Escolha uma opção: 1/2/3 "))
     print("\n" * 50)
 
     if opcao == 1:
@@ -42,6 +42,7 @@ def mostrar_opcoes():
         print("Saindo do sistema...")
     elif opcao == 3:
         print("Consultando a duração do último intervalo...")
+        print("Duração do último intervalo (segundos):", duracao)
     else:
         print("Opção inválida!")
     return opcao
@@ -101,7 +102,7 @@ def exclusao_historico():
     else:
         print("Índice inválido.")
 
-def consultar_historico(opcao): # Função de consulta de dados no histórico
+def consultar_historico(): # Função de consulta de dados no histórico
         with open("historico.txt", "r") as arq:
             historico = arq.read()
         print("Histórico de uso:")

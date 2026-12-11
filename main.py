@@ -19,7 +19,7 @@ duracao = servicos.registros_intervalo(inicio_intervalo, fim_intervalo)
 print("Duração do intervalo (segundos):", duracao)
 
 registro = servicos.registros_data()
-opcao = lib.mostrar_opcoes()
+opcao = lib.mostrar_opcoes(duracao)
 lib.inclusao_historico(f"{registro}", f"{float(duracao):.2f}")
 
 if opcao == 1:
