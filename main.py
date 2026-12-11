@@ -20,15 +20,15 @@ print("Duração do intervalo (segundos):", duracao)
 
 registro = servicos.registros_data()
 opcao = lib.mostrar_opcoes()
-lib.inclusao_historico(opcao, registro)
+lib.inclusao_historico(f"{registro}, {duracao:.2f}")
 
 if opcao == 1:
     escolha = lib.modificar_historico()
-    if escolha == "visualizar":
+    if escolha.strip().upper() == "VISUALIZAR":
         lib.consultar_historico()
-    elif escolha == "alterar":
+    elif escolha.strip().upper() == "ALTERAR":
         lib.alteracao_historico()
-    elif escolha == "excluir":
+    elif escolha.strip().upper() == "EXCLUIR":
         lib.exclusao_historico()
     else:
         print("Opção de histórico inválida.")

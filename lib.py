@@ -11,7 +11,7 @@ def receber_dados():
         print("Serviço inválido! Digite exatamente: Contagem de horas, Contagem de minutos ou Contagem de segundos.")
         servico_temporizador = input("Tente novamente: ")
 
-    tempo = verificar_entrada("Entendido! agora digite o tempo do intervalo: ")
+    tempo = int(input("Entendido! agora digite o tempo do intervalo: "))
 
     if tempo <= 0:
         print("Tempo inválido! Usando 1 por padrão.")
@@ -53,19 +53,6 @@ def direcionar_temporizador():
     print("\n" * 50)
 
 
-def verificar_entrada(mensagem): # Mensagem é a opção, se for letra ela é acionada
-    while True:
-        try:
-            valor = int(input(mensagem))
-
-            if valor < 0:
-                print("Digite um número positivo!")
-            else:
-                return valor
-
-        except ValueError:
-            print("Entrada inválida! Digite apenas números.")
-
 
 def modificar_historico():
     escolha = input("TICTAC... Static Temporizador na área! No histórico, você deseja: VISUALIZAR / ALTERAR / EXCLUIR? ")
@@ -73,18 +60,14 @@ def modificar_historico():
 
 
 def alteracao_historico():
-    try:
-        with open("historico.txt", "r") as arq:
-            historico = arq.readlines()
-    except FileNotFoundError:
-        print("Histórico ainda não existe.")
-        return
+    with open("historico.txt", "r") as arq:
+        historico = arq.readlines()
 
     print("Histórico atual:")
     for i, registro in enumerate(historico):
         print(f"{i + 1}: {registro.strip()}")
 
-    indice = verificar_entrada("Digite o número do registro que deseja alterar: ") - 1
+    indice = int(input("Digite o número do registro que deseja alterar: ")) - 1
 
     if 0 <= indice < len(historico):
         novo_registro = input("Digite o novo registro: ")
@@ -99,18 +82,14 @@ def alteracao_historico():
 
 
 def exclusao_historico():
-    try:
-        with open("historico.txt", "r") as arq:
-            historico = arq.readlines()
-    except FileNotFoundError:
-        print("Histórico ainda não existe.")
-        return
+    with open("historico.txt", "r") as arq:
+        historico = arq.readlines()
 
     print("Histórico atual:")
     for i, registro in enumerate(historico):
         print(f"{i + 1}: {registro.strip()}")
 
-    indice = verificar_entrada("Digite o número do registro que deseja excluir: ") - 1
+    indice = int(input("Digite o número do registro que deseja excluir: ")) - 1
 
     if 0 <= indice < len(historico):
         historico.pop(indice)
@@ -123,14 +102,12 @@ def exclusao_historico():
         print("Índice inválido.")
 
 def consultar_historico(opcao): # Função de consulta de dados no histórico
-    if opcao == "1":
         with open("historico.txt", "r") as arq:
             historico = arq.read()
         print("Histórico de uso:")
         print(historico)
 
-def inclusao_historico(opcao, registro): # Função de inclusão de dados no histórico
-    if opcao == "2":
+def inclusao_historico(registro, duracao): # Função de inclusão de dados no histórico
         with open("historico.txt", "a") as arq:
-            arq.write(registro + "\n")
+            arq.write(registro + " - Duração: " + duracao +"\n")
             print("Registro adicionado ao histórico.")
