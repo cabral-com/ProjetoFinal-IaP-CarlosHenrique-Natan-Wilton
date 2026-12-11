@@ -1,23 +1,35 @@
 import time 
 # 4 Funções de suporte ao temporizador
 
-# 1. Intervalo com exibição na tela (time.sleep) - CARLOS HENRIQUE; 2. Registrar em string o intervalo e detalhes da data (time.strftime) - WILTON CABRAL
 
+def intervalo_temporizador(servico_temporizador, tempo):
+    if servico_temporizador.strip().lower() == "contagem de minutos":
+        total_segundos = int(tempo * 60)
+    elif servico_temporizador.strip().lower() == "contagem de horas":
+        total_segundos = int(tempo * 3600)
+    else:
+        total_segundos = int(tempo)
 
-def intervalo(servico_temporizador, tempo):
-    segundos = int(input("Digite o tempo em segundos: "))
+    print("Iniciando Static temporizador...")
 
-    minutos = int(input("Digite o tempo em minutos: "))
+    for restante in range(total_segundos, 0, -1):
+        if servico_temporizador.strip().lower() == "contagem de horas":
+            horas = restante // 3600
+            minutos = (restante % 3600) // 60
+            segundos = restante % 60
+            print(f"Tempo restante: {horas}h {minutos}m {segundos}s")
 
-    horas = int(input("Digite o tempo em horas: "))
+        elif servico_temporizador.strip().lower() == "contagem de minutos":
+            minutos = restante // 60
+            segundos = restante % 60
+            print(f"Tempo restante: {minutos}m {segundos}s")
 
-    print("Iniciando temporizador...")
+        else:
+            print(f"Tempo restante: {restante}s")
 
-    for i in range(segundos, 0, -1):
-        print(f"Tempo restante: {i}")
         time.sleep(1)
+        print("\n" * 50)
 
-    # Fazer contagens para minutos e horas
     print("Tempo encerrado!")
 
 
@@ -30,5 +42,4 @@ def registros_intervalo (inicio_intervalo, fim_intervalo): # Pega o tempo de com
     intervalo = fim_intervalo - inicio_intervalo
     return str(intervalo)
 
-# Tentar converter para pt-BR!
 
