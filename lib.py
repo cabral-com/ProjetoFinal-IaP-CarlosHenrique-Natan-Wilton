@@ -6,15 +6,16 @@ def receber_dados():
 
     nome = input("Olá! Eu sou o Static Temporizador. Qual seu nome? ")
     servico_temporizador = input(f"Prazer em te conhecer, {nome}! Qual serviço de temporização você deseja utilizar? (Ex: Contagem de horas, Contagem de minutos ou Contagem de segundos) ")
-    tempo = int(input("Entendido! agora digite o tempo do intervalo: "))
 
     if servico_temporizador.strip().lower() not in ["contagem de horas", "contagem de minutos", "contagem de segundos"]:
-        print("Serviço de temporização inválido! Por favor, escolha entre Contagem de horas, Contagem de minutos ou Contagem de segundos.")
-        return receber_dados()
+        print("Serviço inválido! Digite exatamente: Contagem de horas, Contagem de minutos ou Contagem de segundos.")
+        servico_temporizador = input("Tente novamente: ")
+
+    tempo = verificar_entrada("Entendido! agora digite o tempo do intervalo: ")
 
     if tempo <= 0:
-        print("Tempo inválido! Por favor, digite um tempo positivo.")
-        return receber_dados()
+        print("Tempo inválido! Usando 1 por padrão.")
+        tempo = 1
 
     print("\n Dados recebidos!")
     print("Nome:", nome)
@@ -30,7 +31,7 @@ def mostrar_opcoes():
     print("\n=== MENU DO STATIC TEMPORIZADOR ===")
     print("1 - Consultar informações")
     print("2 - Sair")
-    print("3 - Estatisticas de uso")
+    print("3 - Mostrar duração do último intervalo")
 
     opcao = int(input("Escolha uma opção: 1/2/3"))
     print("\n" * 50)
@@ -40,8 +41,7 @@ def mostrar_opcoes():
     elif opcao == 2:
         print("Saindo do sistema...")
     elif opcao == 3:
-        print("Acessando estatísticas de uso...")
-        print("Seu contador continua funcionando, volte para a cronometragem e não perca o ritmo!")
+        print("Consultando a duração do último intervalo...")
     else:
         print("Opção inválida!")
     return opcao
@@ -73,14 +73,18 @@ def modificar_historico():
 
 
 def alteracao_historico():
-    with open("historico.txt", "r") as arq:
-        historico = arq.readlines()
+    try:
+        with open("historico.txt", "r") as arq:
+            historico = arq.readlines()
+    except FileNotFoundError:
+        print("Histórico ainda não existe.")
+        return
 
     print("Histórico atual:")
     for i, registro in enumerate(historico):
         print(f"{i + 1}: {registro.strip()}")
 
-    indice = int(input("Digite o número do registro que deseja alterar: ")) - 1
+    indice = verificar_entrada("Digite o número do registro que deseja alterar: ") - 1
 
     if 0 <= indice < len(historico):
         novo_registro = input("Digite o novo registro: ")
@@ -95,14 +99,18 @@ def alteracao_historico():
 
 
 def exclusao_historico():
-    with open("historico.txt", "r") as arq:
-        historico = arq.readlines()
+    try:
+        with open("historico.txt", "r") as arq:
+            historico = arq.readlines()
+    except FileNotFoundError:
+        print("Histórico ainda não existe.")
+        return
 
     print("Histórico atual:")
     for i, registro in enumerate(historico):
         print(f"{i + 1}: {registro.strip()}")
 
-    indice = int(input("Digite o número do registro que deseja excluir: ")) - 1
+    indice = verificar_entrada("Digite o número do registro que deseja excluir: ") - 1
 
     if 0 <= indice < len(historico):
         historico.pop(indice)
@@ -121,9 +129,8 @@ def consultar_historico(opcao): # Função de consulta de dados no histórico
         print("Histórico de uso:")
         print(historico)
 
-def inclusao_historico(opcao): # Função de inclusão de dados no histórico
+def inclusao_historico(opcao, registro): # Função de inclusão de dados no histórico
     if opcao == "2":
         with open("historico.txt", "a") as arq:
-            registro = servicos.registros_data()
             arq.write(registro + "\n")
             print("Registro adicionado ao histórico.")
